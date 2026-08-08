@@ -5,9 +5,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        maroon: "#5C0A0A",
-        gold: "#C9A227",
-        cream: "#FBF6EC",
+        maroon: "#7A2333",
+        gold: "#B8935A",
+        cream: "#FFFFFF",
       },
       fontFamily: {
         heading: ["Cinzel", "serif"],

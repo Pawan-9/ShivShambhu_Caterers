@@ -37,7 +37,7 @@ export default function FeaturedMenu() {
         <div className="mt-10 text-center">
           <Link
             href="/menu"
-            className="rounded-lg bg-maroon px-8 py-4 font-semibold text-cream hover:opacity-90"
+            className="rounded-lg bg-maroon px-6 py-3 text-sm sm:px-8 sm:py-4 sm:text-base font-semibold text-cream hover:opacity-90"
           >
             View Full Menu
           </Link>

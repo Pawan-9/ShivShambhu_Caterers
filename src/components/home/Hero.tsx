@@ -27,14 +27,14 @@ export default function Hero() {
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <Link
             href="/quote"
-            className="rounded-xl bg-gold px-8 py-4 font-semibold text-maroon shadow-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl"
+            className="rounded-xl bg-gold px-6 py-3 text-sm sm:px-8 sm:py-4 sm:text-base font-semibold text-maroon shadow-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl"
           >
             Get Free Quote
           </Link>
 
           <Link
             href="/menu"
-            className="rounded-xl border border-cream/70 bg-white/10 px-8 py-4 font-semibold text-cream backdrop-blur-sm transition-all duration-300 hover:bg-cream hover:text-maroon"
+            className="rounded-xl border border-cream/70 bg-white/10 px-6 py-3 text-sm sm:px-8 sm:py-4 sm:text-base font-semibold text-cream backdrop-blur-sm transition-all duration-300 hover:bg-cream hover:text-maroon"
           >
             View Menu
           </Link>

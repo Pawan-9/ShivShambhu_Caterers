@@ -279,7 +279,7 @@ export default function MenuPage() {
 
           <a
             href="/quote"
-            className="mt-8 inline-block rounded-xl bg-gold px-8 py-4 font-bold text-maroon transition duration-300 hover:scale-105"
+            className="mt-8 inline-block rounded-xl bg-gold px-6 py-3 text-sm sm:px-8 sm:py-4 sm:text-base font-bold text-maroon transition duration-300 hover:scale-105"
           >
             Request a Quote
           </a>

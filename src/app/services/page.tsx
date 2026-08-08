@@ -211,7 +211,7 @@ export default function ServicesPage() {
 
         <Link
           href="/quote"
-          className="mt-8 inline-block rounded-full bg-gold px-8 py-3 font-semibold text-maroon transition hover:scale-105"
+          className="mt-8 inline-block rounded-full bg-gold px-6 py-2.5 text-sm sm:px-8 sm:py-3 sm:text-base font-semibold text-maroon transition hover:scale-105"
         >
           Request a Quote
         </Link>

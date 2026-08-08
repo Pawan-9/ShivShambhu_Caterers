@@ -1,0 +1,3 @@
+- [x] Mobile button-sizing fixed (responsive padding) across Hero/FeaturedMenu/CTA/About/Services/Menu
+- [x] Fixed .next accidentally being git-tracked; added .gitignore, cleaned repo
+- [x] Gallery Preview section added to Homepage (4 photos + View Full Gallery button)
