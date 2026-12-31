@@ -1,36 +1,71 @@
+
 import { prisma } from "@/lib/prisma";
-import { NextResponse } from "next/server";
+import { verifySessionToken } from "@/lib/auth";
+import { NextRequest, NextResponse } from "next/server";
 
-export async function DELETE(req: Request) {
+export const runtime = "nodejs";
+
+export async function DELETE(request: NextRequest) {
   try {
-    const { type, id } = await req.json();
+    // Verify signed admin session
+    const token = request.cookies.get("admin-session")?.value;
+    const username = await verifySessionToken(token);
 
-    if (type === "contact") {
-      await prisma.contact.delete({
-        where: { id },
-      });
-    } else if (type === "quote") {
-      await prisma.quote.delete({
-        where: { id },
-      });
-    } else {
+    if (!username) {
       return NextResponse.json(
-        { success: false, message: "Invalid type" },
+        { success: false, message: "Unauthorized" },
+        { status: 401 }
+      );
+    }
+
+    // Confirm admin exists in database
+    const admin = await prisma.admin.findUnique({
+      where: { username },
+      select: { id: true },
+    });
+
+    if (!admin) {
+      return NextResponse.json(
+        { success: false, message: "Unauthorized" },
+        { status: 401 }
+      );
+    }
+
+    // Validate request body
+    const body = await request.json();
+    const { type, id } = body;
+
+    if (
+      !["contact", "quote"].includes(type) ||
+      !Number.isSafeInteger(id) ||
+      id <= 0
+    ) {
+      return NextResponse.json(
+        { success: false, message: "Invalid request data" },
         { status: 400 }
       );
     }
 
+    // Delete selected record
+    if (type === "contact") {
+      await prisma.contact.delete({
+        where: { id },
+      });
+    } else {
+      await prisma.quote.delete({
+        where: { id },
+      });
+    }
+
     return NextResponse.json({
       success: true,
+      message: "Record deleted successfully",
     });
   } catch (error) {
-    console.error(error);
+    console.error("Admin Delete API Error:", error);
 
     return NextResponse.json(
-      {
-        success: false,
-        message: "Delete failed",
-      },
+      { success: false, message: "Delete failed" },
       { status: 500 }
     );
   }

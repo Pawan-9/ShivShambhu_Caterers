@@ -1,5 +1,5 @@
 export const business = {
-  name: "Shri Shivshambho Katerers",
+  name: "Shri Shivshambhu Caterers",
   owner: "Mr. Dinesh Pandey",
   yearsInBusiness: 20,
   city: "Pune",

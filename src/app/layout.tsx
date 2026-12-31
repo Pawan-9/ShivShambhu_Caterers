@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import "../styles/globals.css";
-import Navbar from "@/components/navbar/Navbar";
-import Footer from "@/components/footer/Footer";
-import FloatingButtons from "@/components/FloatingButtons";
+import LayoutShell from "@/components/LayoutShell";
 
 export const metadata: Metadata = {
   title: "Shri Shivshambhu Caterers | Premium Catering Services in Pune",
@@ -15,14 +13,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
       <body className="bg-cream font-body text-maroon">
-        <Navbar />
-        {children}
-        <Footer />
-        <FloatingButtons />
+        <LayoutShell>{children}</LayoutShell>
       </body>
     </html>
   );

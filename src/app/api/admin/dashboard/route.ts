@@ -1,19 +1,51 @@
+
 import { prisma } from "@/lib/prisma";
-import { NextResponse } from "next/server";
+import { verifySessionToken } from "@/lib/auth";
+import { NextRequest, NextResponse } from "next/server";
 
-export async function GET() {
+export const runtime = "nodejs";
+
+export async function GET(request: NextRequest) {
   try {
-    const contacts = await prisma.contact.findMany({
-      orderBy: {
-        createdAt: "desc",
-      },
+    // Verify admin session independently
+    const token = request.cookies.get("admin-session")?.value;
+    const username = await verifySessionToken(token);
+
+    if (!username) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Unauthorized",
+        },
+        { status: 401 }
+      );
+    }
+
+    const admin = await prisma.admin.findUnique({
+      where: { username },
+      select: { id: true },
     });
 
-    const quotes = await prisma.quote.findMany({
-      orderBy: {
-        createdAt: "desc",
-      },
-    });
+    if (!admin) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Unauthorized",
+        },
+        { status: 401 }
+      );
+    }
+
+    // Fetch contacts and quotations
+    const [contacts, quotes] = await Promise.all([
+      prisma.contact.findMany({
+        orderBy: { createdAt: "desc" },
+      }),
+
+      prisma.quote.findMany({
+        orderBy: { createdAt: "desc" },
+      }),
+    ]);
 
     return NextResponse.json({
       success: true,
@@ -23,16 +55,14 @@ export async function GET() {
       quotes,
     });
   } catch (error) {
-    console.error(error);
+    console.error("Admin Dashboard API Error:", error);
 
     return NextResponse.json(
       {
         success: false,
         message: "Internal Server Error",
       },
-      {
-        status: 500,
-      }
+      { status: 500 }
     );
   }
 }
