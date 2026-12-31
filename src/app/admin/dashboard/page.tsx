@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Search } from "lucide-react";
 import ContactsTable from "@/components/admin/ContactsTable";
 import QuotesTable from "@/components/admin/QuotesTable";
 
@@ -37,6 +38,7 @@ export default function DashboardPage() {
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [quotes, setQuotes] = useState<Quote[]>([]);
   const [activeTab, setActiveTab] = useState<"quotes" | "contacts">("quotes");
+  const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [loggingOut, setLoggingOut] = useState(false);
   const [error, setError] = useState("");
@@ -83,6 +85,28 @@ export default function DashboardPage() {
   useEffect(() => {
     fetchDashboard();
   }, [fetchDashboard]);
+
+  const filteredQuotes = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return quotes;
+    return quotes.filter((item) =>
+      [item.name, item.phone, item.email, item.eventType, item.venue, item.message]
+        .join(" ")
+        .toLowerCase()
+        .includes(q)
+    );
+  }, [quotes, search]);
+
+  const filteredContacts = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return contacts;
+    return contacts.filter((item) =>
+      [item.name, item.phone, item.email, item.message]
+        .join(" ")
+        .toLowerCase()
+        .includes(q)
+    );
+  }, [contacts, search]);
 
   async function handleDelete(type: "contact" | "quote", id: number) {
     setError("");
@@ -137,10 +161,10 @@ export default function DashboardPage() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white rounded-xl shadow p-6">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
-              Admin Dashboard
+              Shri Shivshambhu Admin CRM
             </h1>
             <p className="text-sm text-gray-500 mt-1">
-              Manage catering quote requests and contact enquiries
+              Manage quote requests, contact enquiries, and 1-click WhatsApp follow-ups
             </p>
           </div>
 
@@ -179,7 +203,7 @@ export default function DashboardPage() {
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="bg-white rounded-xl shadow p-6">
-            <h2 className="text-sm font-medium text-gray-500 uppercase tracking-wide">
+            <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
               Quote Requests
             </h2>
             <p className="text-4xl font-bold text-gray-900 mt-2">
@@ -188,7 +212,7 @@ export default function DashboardPage() {
           </div>
 
           <div className="bg-white rounded-xl shadow p-6">
-            <h2 className="text-sm font-medium text-gray-500 uppercase tracking-wide">
+            <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
               Contact Enquiries
             </h2>
             <p className="text-4xl font-bold text-gray-900 mt-2">
@@ -197,29 +221,42 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Tabs */}
-        <div className="flex gap-2">
-          <button
-            onClick={() => setActiveTab("quotes")}
-            className={`px-4 py-2 rounded-lg text-sm font-semibold transition ${
-              activeTab === "quotes"
-                ? "bg-blue-600 text-white"
-                : "bg-white text-gray-700 hover:bg-gray-50 shadow-sm"
-            }`}
-          >
-            Quote Requests ({quotes.length})
-          </button>
+        {/* Tabs + Search */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="flex gap-2">
+            <button
+              onClick={() => setActiveTab("quotes")}
+              className={`px-4 py-2 rounded-lg text-sm font-semibold transition ${
+                activeTab === "quotes"
+                  ? "bg-maroon text-cream"
+                  : "bg-white text-gray-700 hover:bg-gray-50 shadow-sm"
+              }`}
+            >
+              Quote Requests ({filteredQuotes.length})
+            </button>
 
-          <button
-            onClick={() => setActiveTab("contacts")}
-            className={`px-4 py-2 rounded-lg text-sm font-semibold transition ${
-              activeTab === "contacts"
-                ? "bg-blue-600 text-white"
-                : "bg-white text-gray-700 hover:bg-gray-50 shadow-sm"
-            }`}
-          >
-            Contact Enquiries ({contacts.length})
-          </button>
+            <button
+              onClick={() => setActiveTab("contacts")}
+              className={`px-4 py-2 rounded-lg text-sm font-semibold transition ${
+                activeTab === "contacts"
+                  ? "bg-maroon text-cream"
+                  : "bg-white text-gray-700 hover:bg-gray-50 shadow-sm"
+              }`}
+            >
+              Contact Enquiries ({filteredContacts.length})
+            </button>
+          </div>
+
+          <div className="relative w-full sm:w-72">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search name, phone, venue..."
+              className="w-full rounded-lg border border-gray-300 bg-white py-2 pl-9 pr-3 text-sm text-gray-800 focus:border-maroon focus:outline-none"
+            />
+          </div>
         </div>
 
         {/* Table Content */}
@@ -229,12 +266,12 @@ export default function DashboardPage() {
           </div>
         ) : activeTab === "quotes" ? (
           <QuotesTable
-            quotes={quotes}
+            quotes={filteredQuotes}
             onDelete={(id) => handleDelete("quote", id)}
           />
         ) : (
           <ContactsTable
-            contacts={contacts}
+            contacts={filteredContacts}
             onDelete={(id) => handleDelete("contact", id)}
           />
         )}

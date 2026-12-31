@@ -5,13 +5,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        maroon: "#7A2333",
-        gold: "#B8935A",
-        cream: "#FFFFFF",
+        maroon: {
+          DEFAULT: "#6B1D2B",
+          dark: "#3D0F18",
+          light: "#8A2B3C",
+        },
+        gold: {
+          DEFAULT: "#C59B5F",
+          light: "#E6CFA8",
+          dark: "#A37B42",
+        },
+        cream: {
+          DEFAULT: "#FAF6F0",
+          dark: "#F1E9DD",
+        },
+        ink: "#1F1815",
       },
       fontFamily: {
-        heading: ["Cinzel", "serif"],
-        body: ["Poppins", "sans-serif"],
+        heading: ["var(--font-heading)", "Georgia", "serif"],
+        body: ["var(--font-body)", "system-ui", "sans-serif"],
       },
     },
   },

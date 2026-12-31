@@ -1,45 +1,58 @@
 import Link from "next/link";
+import { Phone, MessageCircle, ArrowRight } from "lucide-react";
 
 export default function CtaSection() {
+  const whatsappUrl =
+    "https://wa.me/918788537603?text=" +
+    encodeURIComponent(
+      "Hello Shri Shivshambhu Caterers, I would like to check availability and get a catering quote."
+    );
+
   return (
-    <section
-      className="relative overflow-hidden bg-cover bg-center py-24 text-center text-cream"
-      style={{
-        backgroundImage: "url('/images/hero-bg.jpg')",
-      }}
-    >
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-black/60" />
+    <section className="relative overflow-hidden bg-maroon py-20 text-center text-cream sm:py-24">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(197,155,95,0.22),transparent_60%)]" />
 
-      {/* Maroon Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#4A1F1F]/70 via-[#4A1F1F]/50 to-black/50" />
-
-      {/* Content */}
-      <div className="relative z-10 mx-auto max-w-4xl px-6">
-        <h2 className="text-4xl font-bold leading-tight md:text-5xl">
-          Ready to Make Your Event Memorable?
-        </h2>
-
-        <p className="mt-6 text-lg leading-8 text-cream/90 md:text-xl">
-          Contact Shri Shivshambhu Caterers today for a customized catering
-          package for weddings, receptions, birthdays, corporate events and
-          every special occasion.
+      <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-light">
+          Book Your Event Date
         </p>
 
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
+        <h2 className="mt-4 font-heading text-3xl font-bold leading-tight sm:text-5xl">
+          Planning a Wedding, Puja or Function in Pune?
+        </h2>
+
+        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-cream/80 sm:text-lg">
+          Get a transparent per-plate quote for 50 to 500+ guests. Pure veg
+          taste, hygienic cooking, and on-time service — guaranteed in every
+          event we serve.
+        </p>
+
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/quote"
-            className="rounded-lg bg-gold px-6 py-3 text-sm sm:px-8 sm:py-4 sm:text-base font-semibold text-maroon transition-all duration-300 hover:scale-105 hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-xl bg-gold px-7 py-3.5 text-sm font-semibold text-maroon-dark shadow-lg transition hover:bg-gold-light sm:text-base"
           >
-            Get Free Quote
+            <span>Get Free Quote</span>
+            <ArrowRight className="h-4 w-4" />
           </Link>
 
-          <Link
-            href="/contact"
-            className="rounded-lg border border-cream/70 bg-white/10 px-6 py-3 text-sm sm:px-8 sm:py-4 sm:text-base font-semibold text-cream backdrop-blur-sm transition-all duration-300 hover:bg-cream hover:text-maroon"
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:bg-emerald-500 sm:text-base"
           >
-            Contact Us
-          </Link>
+            <MessageCircle className="h-4 w-4" />
+            <span>WhatsApp Us</span>
+          </a>
+
+          <a
+            href="tel:+918788537603"
+            className="inline-flex items-center gap-2 rounded-xl border border-cream/35 bg-white/10 px-6 py-3.5 text-sm font-semibold text-cream transition hover:bg-white/20 sm:text-base"
+          >
+            <Phone className="h-4 w-4 text-gold-light" />
+            <span>87885 37603</span>
+          </a>
         </div>
       </div>
     </section>
