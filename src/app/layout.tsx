@@ -20,13 +20,39 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Shri Shivshambhu Caterers | Pure Veg Wedding & Event Catering in Pune",
   description:
-    "20+ years of pure veg catering in Pune for weddings, receptions, housewarmings, and corporate events. Authentic Maharashtrian, Punjabi, Gujarati, Marwadi & South Indian cuisine.",
+    "20+ years of pure veg catering in Pune for weddings, haldi, katha, society functions, birthdays & corporate events. Basic Thali ₹190 & Special Thali ₹240 per plate.",
   openGraph: {
-    title: "Shri Shivshambhu Caterers | Pune",
+    title: "Shri Shivshambhu Caterers | Pure Veg Catering in Pune",
     description:
-      "20+ years of trusted pure veg catering for weddings & events across Pune.",
+      "Basic Thali ₹190 & Special Thali ₹240 per plate. 50 to 500+ guests catering across Pune.",
     type: "website",
   },
+};
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "FoodEstablishment",
+  name: "Shri Shivshambhu Caterers",
+  telephone: "+91-8788537603",
+  servesCuisine: [
+    "Maharashtrian",
+    "Punjabi",
+    "Gujarati",
+    "Marwadi",
+    "South Indian",
+    "Chinese",
+    "Vegetarian",
+  ],
+  priceRange: "₹190 - ₹240+",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Sr. No. 49, Sanyog Colony, Kalepadal, Hadapsar",
+    addressLocality: "Pune",
+    addressRegion: "MH",
+    postalCode: "411028",
+    addressCountry: "IN",
+  },
+  areaServed: "Pune",
 };
 
 export default function RootLayout({
@@ -37,6 +63,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${jakarta.variable}`}>
       <body className="bg-cream font-body text-ink antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessSchema),
+          }}
+        />
         <LayoutShell>{children}</LayoutShell>
       </body>
     </html>

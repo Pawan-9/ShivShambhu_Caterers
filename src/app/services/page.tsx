@@ -15,7 +15,7 @@ const services = [
     title: "Wedding Catering",
     desc: "Complete wedding catering with premium menus and professional service.",
     features: [
-      "Veg & Non-Veg Menu",
+      "100% Pure Veg Menu",
       "Live Counters",
       "Professional Staff",
       "Complete Event Support",
